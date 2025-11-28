@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="container" class="absolute font-sans text-base text-slate-700 inset-0 z-[999999] flex items-center justify-center bg-gradient-to-br from-blue-100 to-slate-100 p-4">
+    <div id="editor-ui" style="height: calc(100% - 60px); text-align:left;"
+        class="relative border border-slate-300 shadow-lg flex w-full max-w-[700px] flex-col overflow-x-hidden overflow-y-auto rounded-lg bg-white p-6">
+        <div class="mb-4 flex shrink-0 flex-row items-center justify-between">
+            <button id="auto-wp-cancel-btn"
+                class="rounded-lg bg-red-500 p-2 px-4 text-white hover:bg-red-600 transition duration-200">Huỷ</button>
+            <button id="auto-wp-post-btn"
+                class="rounded-lg bg-green-500 p-2 px-4 text-white hover:bg-green-600 transition duration-200">Đăng</button>
+        </div>
+
+        <div class="grow overflow-y-auto">
+            <h1 class="my-2 text-2xl font-extrabold text-gray-800">Tùy chọn hình ảnh</h1>
+            <div class="my-4">
+                <div class="mb-2 flex items-center">
+                    <input name="image-pref" value="local" type="radio" checked 
+                        id="image-pref-local">
+                    <label for="image-pref-local" class="ml-2"></label>
+                    <button id="shuffle-btn"
+                        class="ml-4 bg-gray-800 text-white py-1 px-3 rounded transition duration-200 hover:bg-black"
+                        disabled>
+                        Vô Hiệu Hoá
+                    </button>
+                </div>
+                <p class="text-gray-600 text-sm w-full p-2 bg-gray-50 rounded-lg">Chọn ít nhất 4 ảnh
+                  <input id="local-file-input" class="ml-2" type="file" accept="image/png, image/jpeg, image/webp, image/avif" multiple="true">
+                </p>
+
+                <div class="mb-2 flex items-center">
+                    <input name="image-pref" value="local-single" type="radio" 
+                        id="image-pref-local-single">
+                    <label for="image-pref-local-single" class="ml-2">Single</label>
+                </div>
+                <p class="text-gray-600 text-sm w-full p-2 bg-gray-50 rounded-lg">Chọn 1 ảnh
+                  <input id="local-single-file-input" class="ml-2" disabled type="file" accept="image/png, image/jpeg, image/webp, image/avif">
+                </p>
+            </div>
+
+            <h1 class="my-2 text-2xl font-extrabold text-gray-800">Xem trước trên Facebook</h1>
+            <div class="flex h-[350px] w-full max-w-[700px] flex-col overflow-hidden rounded-xl bg-gray-100">
+                <div id="fb-preview-image" class="grow bg-cover bg-center"
+                    style="background-image:url(https://images.unsplash.com/photo-1493815793585-d94ccbc86df8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1673&q=80)">
+                </div>
+                <div class="m-2 h-[80px] shrink-0 overflow-hidden">
+                    <h2 class="line-clamp-1 text-sm font-semibold uppercase text-gray-500">github.com/voviethungit
+                    </h2>
+                    <h2 id="fb-preview-title" class="line-clamp-1 font-bold text-gray-800">Code By Vo Viet Hung</h2>
+                    <p id="fb-preview-excerpt" class="line-clamp-2 text-sm text-gray-500">Tuổi L Coppy Code</p>
+                </div>
+            </div>
+            <p class="text-gray-600 text-sm w-full p-2 bg-gray-50 rounded-lg">Xem Ảnh: 
+              <a target="_blank" id="opengraph-image-file" style="margin-left:10px;cursor:pointer;text-decoration: underline; color: blue;">Kích thước (1200x630)↗</a>
+              <a target="_blank" id="ads-image-file" style="margin-left:10px;cursor:pointer;text-decoration: underline; color: blue;">Kích thước (1080x1080)↗</a>
+            </p>
+
+            <h1 class="my-2 text-2xl font-extrabold text-gray-800">Danh mục</h1>
+            <p class="text-gray-600">Nếu không chọn gì, sẽ mặc định là Chưa phân loại.</p>
+            <div id="post-categories" class="mb-2 max-h-[200px] w-full max-w-[700px] overflow-y-auto overflow-x-hidden bg-gray-50 rounded-lg">
+            </div>
+
+            <div class="my-4">
+                <div class="flex my-2 flex-row justify-between items-center">
+                    <h1 class="mb-2 text-2xl font-extrabold text-gray-800">Tiêu đề</h1>
+                    <span id="copy-title-btn" style="width:120px;text-align:center;"
+                        class="cursor-pointer bg-gray-200 text-sm p-2 rounded-lg hover:bg-gray-300 transition duration-200">Sao chép văn bản</span>
+                </div>
+                <div class="my-2">
+                    <input type="checkbox" id="heavily-escape-title-checkbox">
+                    <label for="heavily-escape-title-checkbox">Escaping mạnh tiêu đề</label>
+                </div>
+                <textarea id="post-title"
+                    class="box-border h-[120px] w-full rounded-lg border border-slate-300 bg-gray-50 p-2 outline-none focus:border-blue-400 transition duration-200">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna</textarea>
+            </div>
+
+            <div class="my-4">
+                <h1 class="mb-2 text-2xl font-extrabold text-gray-800">Nội dung bài đăng</h1>
+                <p class="text-gray-600">Kiểu hiển thị ở đây (phông chữ, kích thước, căn chỉnh, v.v.) không quan trọng. Nó sẽ được
+                    định dạng lại theo giao diện sau khi tải lên. <br />Chỉ cần tập trung vào <b>loại bỏ các đoạn văn bản không liên quan</b> (và đôi khi là các hình ảnh), vì bộ phân tích không hoàn hảo.</p>
+
+                <div class="flex my-2 items-center justify-end">
+                  <span id="copy-post-btn" style="width:120px;text-align:center;display:inline-block;"
+                    class="cursor-pointer bg-gray-200 text-sm p-2 rounded-lg hover:bg-gray-300 transition duration-200">Sao chép văn bản</span>
+                </div>
+                <div id="post-content" class="my-2 overflow-auto rounded-lg border border-slate-300 p-2 bg-white"
+                    style="border-style:solid;" spellcheck="false" contenteditable="true"></div>
+            </div>
+        </div>
+
+        <div id="processing" class="absolute inset-0 flex flex-col items-center justify-center bg-white/90">
+            <p class="font-mono text-gray-600">Đang phân tích...</p>
+            <div class="my-4">
+                <span class="loader"></span>
+            </div>
+        </div>
+        <div id="processed" style="display:none"
+            class="absolute inset-0 flex flex-col items-center justify-center bg-white/90">
+            <p class="text-xl font-bold text-green-600">Hoàn thành ✓</p>
+            <a target="_blank" id="post-link"
+                class="mt-4 cursor-pointer rounded-lg bg-blue-600 p-2 px-4 text-white hover:bg-blue-700 transition duration-200">Xem bài đăng</a>
+            <div id="back-to-edit-1" style="margin-top:20px;color:blue;text-decoration: underline;cursor:pointer;">
+                Quay lại chỉnh sửa
+            </div>
+        </div>
+
+        <div id="failed" style="display:none"
+            class="absolute inset-0 flex flex-col items-center justify-center bg-white/90">
+            <h2 class="text-xl font-bold text-red-500">Lỗi</h2>
+            <p class="max-w-[400px] overflow-hidden"></p>
+            <div id="back-to-edit-2" style="margin-top:20px;color:blue;text-decoration: underline;cursor:pointer;">
+                Quay lại chỉnh sửa
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="hungdev.js"></script>
+</html>
